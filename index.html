@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <style>
+        *{
+            font-family: cursive;
+        }
+        body{
+            background: linear-gradient(59deg,rgba(0, 255, 221, 1) 15%, rgba(125, 179, 255, 1) 50%, rgba(0, 255, 255, 1) 84%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container{
+            background-color: rgb(140, 255, 255);
+            border-radius: 20px;
+            height: auto;
+            display: flex;
+            flex-direction: column;
+            padding: 30px;
+            box-shadow: inset 0px 0px 10px rgba(0,0,0,0.75);
+        }
+        .screen{
+            box-shadow: inset 0px 0px 3px rgba(0,0,0,0.75);
+            border: 1px solid black;
+            background-color: white;
+            padding: 10px;
+            text-align: end;
+            font-size:xx-large;
+            height: 63px;
+            width: 239px;
+            overflow: auto;
+        }
+        .sub-screen{
+            font-size: small;
+            color: gray;
+        }
+        .row{
+            display: flex;
+            margin-top: 10px;
+            gap: 20px;
+        }
+        .row-btn{
+            font-size: larger;
+            background-color: white;
+            width: 50px;
+            border-radius: 10px;
+            box-shadow: 2px 2px 3px rgba(0,0,0,0.75);
+            height: 50px;
+        }
+        .operations{
+            background-color: rgb(173, 222, 255);
+            color: rgb(0, 0, 0);
+            box-shadow: 2px 2px 3px rgba(0, 0, 0, 0.75);
+        }
+        .row-btn:hover{
+            background-color: rgb(227, 227, 227);
+        }
+        .operations:hover{
+            background-color: rgb(99, 193, 255);
+        }
+        .row-btn:active{
+            box-shadow: inset 2px 2px 3px rgba(0,0,0,0.75);
+            background-color: yellow;
+        }
+        .operations:active{
+            background-color: rgb(47, 54, 255);
+            color: yellow;
+            text-shadow: 0 0 10px yellow;
+        }
+        .double{
+            width: 120px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="screen">
+            <div class="sub-screen" id="sub-screen">0</div>
+            <div id="screen">0</div>
+        </div>
+        <div class="keyboard">
+            <div class="row">
+                <button id="clear" class="row-btn double">C</button>
+                <button id="backspace" class="row-btn">←</button>
+                <button id="division" class="row-btn operations">÷</button>
+            </div>
+            <div class="row">
+                <button id="num-btn" data-number="1" class="row-btn">1</button>
+                <button id="num-btn" data-number="2" class="row-btn">2</button>
+                <button id="num-btn" data-number="3" class="row-btn">3</button>
+                <button id="multiplication" class="row-btn operations">x</button>
+            </div>
+            <div class="row">
+                <button id="num-btn" data-number="4" class="row-btn">4</button>
+                <button id="num-btn" data-number="5" class="row-btn">5</button>
+                <button id="num-btn" data-number="6" class="row-btn">6</button>
+                <button id="subtraction" class="row-btn operations">−</button>
+            </div>
+            <div class="row">
+                <button id="num-btn" data-number="7" class="row-btn">7</button>
+                <button id="num-btn" data-number="8" class="row-btn">8</button>
+                <button id="num-btn" data-number="9" class="row-btn">9</button>
+                <button id="addition" class="row-btn operations">+</button>
+            </div>
+            <div class="row">
+                <button id="num-btn" data-number="0" class="row-btn double">0</button>
+                <button id="comma" class="row-btn">.</button>
+                <button id="equal" class="row-btn operations">=</button>
+            </div>
+        </div>
+    </div>
+    <script src="fixed.js"></script>
+</body>
+</html>
