@@ -9,192 +9,82 @@ const addBtn = document.getElementById('addition');
 const equalBtn = document.getElementById('equal');
 const comma = document.getElementById('comma');
 const subScreen = document.getElementById('sub-screen');
+const opBtn = document.querySelectorAll('#op-btn');
 
-let state = '';
-let stored_state = '';
-let current_operation = '';
+// // let vars = 'idontknow';
+// let result = vars.replaceAll('o', '0'); | vars.replaceAll('o', '0').replaceAll('i', '1');
+// console.log(result); 
+// // Output: 'id0ntkn0w'
+
+let previousValue = '';
+let currentInput = '';
 let justCalculated = false;
 
-if (state == '') {
-    screen.innerHTML = '0';
+function updateScreen(scrVal) {
+    screen.innerHTML = scrVal || '0';
 }
 
-// Number button
+function updateSubScreen(scrVal) {
+    subScreen.innerHTML = scrVal || '0';
+}
+
+function calculate(value) {
+    previousValue = value;
+    updateSubScreen(previousValue);
+    let valueDivisionMult = value.replaceAll('÷', '/').replaceAll('x', '*');
+    let gonnaBeUsedForCalculationVal = Function(`return ${valueDivisionMult}`)();
+    currentInput = String(gonnaBeUsedForCalculationVal);
+    updateScreen(currentInput);
+}
+
+// NUMBER INPUT
 numBtn.forEach(button => {
-    button.addEventListener('click', ()=>{
+    button.addEventListener('click', () => {
+
         const value = button.getAttribute('data-number');
-        if (state == '' && value == '0' || state == '0' && value == '0') return;
-        if (justCalculated) {
-            state = '';
-            stored_state = '';
-            current_operation = '';
-            justCalculated = false;
-        }
-        state += value;
-        screen.innerHTML = state;
+
+        // prevent leading zero
+        if (currentInput === '0') currentInput = '';
+
+        currentInput += value;
+        updateScreen(currentInput);
     });
 });
 
-function subScreenShow(stord_state, op){
-    subScreen.innerHTML = `${stord_state} ${op}`;
-}
-
-// Clear button
-clearBtn.addEventListener('click', ()=>{
-    state = '';
-    stored_state = '';
-    screen.innerHTML = '0';
-})
-
-// Backspace button
-backBtn.addEventListener('click', ()=>{
-    if (state.length == 1) {
-        state = state.slice(0,-1);
-        screen.innerHTML = '0';
-    } else if (state.length == 0) {
-        return;
-    } else {
-        state = state.slice(0,-1);
-        screen.innerHTML = state;
-    }
-    subScreen.innerHTML = '0';
+// COMMA BUTTON
+comma.addEventListener('click',()=>{
+    currentInput += '.';
+    updateScreen(currentInput);
 });
 
-
-// add button
-addBtn.addEventListener('click', ()=>{
-    current_operation = '+';
-
-    if (justCalculated) {
-        justCalculated = false;
-    }
-
-    if (stored_state == '') {
-        stored_state = state;
-    } else {
-        if (state == '') {
-            state = '0';
-        }
-        let fl_stored_state = parseFloat(stored_state);
-        let fl_state = parseFloat(state);
-        stored_state = String(fl_stored_state + fl_state);
-    }
-    // console.log(state);
-    subScreenShow(stored_state, current_operation);
-    state = '';
-    screen.innerHTML = '0';
-    // console.log(stored_state);
-    // console.log(current_operation);
+// BACKSPACE
+backBtn.addEventListener('click', () => {
+    currentInput = currentInput.slice(0, -1);
+    updateScreen(currentInput);
 });
 
-// subtract button
-subBtn.addEventListener('click', ()=>{
-    current_operation = '-';
-
-    if (justCalculated) {
-        justCalculated = false;
-    }
-
-    if (stored_state == '') {
-        stored_state = state;
-    } else {
-        if (state == '') {
-            state ='0';
-        }
-        let fl_stored_state = parseFloat(stored_state);
-        let fl_state = parseFloat(state);
-        stored_state = String(fl_stored_state - fl_state);
-    }
-    console.log(state);
-    state = '';
-    subScreenShow(stored_state, current_operation);
-    screen.innerHTML = '0';
-    // console.log(stored_state);
-    // console.log(current_operation);
+// CLEAR
+clearBtn.addEventListener('click', () => {
+    currentInput = '';
+    updateScreen(currentInput);
+    previousValue = '';
+    updateSubScreen(previousValue);
 });
 
-// mult button
-multBtn.addEventListener('click', ()=>{
-    current_operation = 'x';
+// Operation INPUT
+opBtn.forEach(button => {
+    button.addEventListener('click', () => {
+        const value = button.getAttribute('data-number');
 
-    if (justCalculated) {
-        justCalculated = false;
-    }
-    if (stored_state == '') {
-        stored_state = state;
-    } else {
-        if (state == '') {
-            state ='0';
-        }
-        let fl_stored_state = parseFloat(stored_state);
-        let fl_state = parseFloat(state);
-        stored_state = String(fl_stored_state * fl_state);
-    }
-    console.log(state);
-    state = '';
-    subScreenShow(stored_state, current_operation);
-    screen.innerHTML = '0';
-    // console.log(stored_state);
-    // console.log(current_operation);
+        // prevent leading zero
+        if (currentInput === '') currentInput = '0';
+
+        currentInput += value;
+        updateScreen(currentInput);
+    });
 });
 
-// div button
-divBtn.addEventListener('click', ()=>{
-    current_operation = '/';
-
-    if (justCalculated) {
-        justCalculated = false;
-    }
-    if (stored_state == '') {
-        stored_state = state;
-    } else {
-        if (state == '') {
-            state ='0';
-        }
-        let fl_stored_state = parseFloat(stored_state);
-        let fl_state = parseFloat(state);
-        stored_state = String(fl_stored_state / fl_state);
-    }
-    console.log(state);
-    state = '';
-    subScreenShow(stored_state, current_operation);
-    screen.innerHTML = '0';
-    // console.log(stored_state);
-    // console.log(current_operation);
+// EQUAL
+equalBtn.addEventListener('click', () => {
+    calculate(currentInput);
 });
-
-// comma button
-comma.addEventListener('click', ()=>{
-    state += '.';
-    screen.innerHTML = state;
-});
-
-// Equal btn:
-equalBtn.addEventListener('click',()=>{
-    if (current_operation == '+') {
-        let fl_stored_state = parseFloat(stored_state);
-        let fl_state = parseFloat(state);
-        stored_state = String(fl_stored_state + fl_state);
-    } else if (current_operation == '-') {
-        let fl_stored_state = parseFloat(stored_state);
-        let fl_state = parseFloat(state);
-        stored_state = String(fl_stored_state - fl_state);
-    } else if (current_operation == 'x') {
-        let fl_stored_state = parseFloat(stored_state);
-        let fl_state = parseFloat(state);
-        stored_state = String(fl_stored_state * fl_state);
-    } else if (current_operation == '/') {
-        let fl_stored_state = parseFloat(stored_state);
-        let fl_state = parseFloat(state);
-        stored_state = String(fl_stored_state / fl_state);
-    } 
-    screen.innerHTML = stored_state;
-    state = '0';
-    subScreenShow(stored_state, current_operation);
-    current_operation = '=';
-    justCalculated = true;
-    // console.log(stored_state);
-    // console.log(state);
-    // console.log(current_operation);
-});
-
